@@ -121,6 +121,8 @@ def searches(t, url):
                       ('formacion','10.2'), ('10.4.8','10.4')]:
         t.goto(url+'/#study')
         t.fill('#v2-search',text)
+        if text=='8.3.2.6':
+            assert t.inner_text('#search-count')=='1 unidad'
         t.click('#v2-search-results [data-unit="'+ref+'"]')
         assert t.is_visible('#v2-lesson-body .contrast')
         t.go_back()
@@ -131,6 +133,10 @@ def searches(t, url):
     t.reload()
     assert t.input_value('#v2-phase')=='Hacer' and t.input_value('#v2-search')=='10.2'
     t.select_option('#v2-phase','')
+    t.fill('#v2-search','C.7')
+    assert t.inner_text('#search-count')=='1 anexo'
+    t.fill('#v2-search','999.999')
+    assert t.inner_text('#search-count')=='Sin resultados'
     count=t.evaluate('''()=>{
         const field=document.getElementById('v2-search');let count=0;
         for(const u of NVC_DETAIL.units)for(const n of u.numbers){

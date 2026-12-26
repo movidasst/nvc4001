@@ -412,6 +412,9 @@
       feedback.textContent = 'Texto seleccionado. Usa la opción Copiar del dispositivo.';
     }
   }
+  function unitCount(n) {
+    return n === 1 ? '1 unidad' : n + ' unidades';
+  }
   function chapterCard(l) {
     const u = units.filter((x) => group(x) === Number(l[0])),
       done = u.filter((x) => state.passed[x.ref]).length;
@@ -425,12 +428,12 @@
       '</b><small>' +
       safe(l[2]) +
       ' · ' +
-      u.length +
-      ' unidad(es)</small><span class="tiny-progress">' +
+      unitCount(u.length) +
+      '</small><span class="tiny-progress">Avance · ' +
       done +
       ' / ' +
       u.length +
-      ' superadas</span></span></button>'
+      '</span></span></button>'
     );
   }
   function unitCard(u) {
@@ -638,7 +641,10 @@
         : annexes.filter((a) =>
             normalize('anexo ' + a.join(' ') + ' ' + JSON.stringify(annexDetail[a[0]])).includes(q),
           );
-    count.textContent = us.length + ' unidades y ' + aa.length + ' anexos';
+    count.textContent = [
+      us.length ? unitCount(us.length) : '',
+      aa.length ? (aa.length === 1 ? '1 anexo' : aa.length + ' anexos') : '',
+    ].filter(Boolean).join(' y ') || 'Sin resultados';
     results.innerHTML =
       us.map((u) => unitCard(u).replace('data-unit=', 'data-found="1" data-unit=')).join('') +
         aa
