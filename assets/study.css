@@ -104,28 +104,9 @@ main .hero.v2-hero {
   line-height: 1.36;
   max-width: 100%;
 }
-.workshop-teaser,
-.workshop,
 .critical {
   margin: 16px 0;
 }
-.workshop-teaser {
-  background: linear-gradient(110deg, #00205b, #003d60);
-  color: white;
-  border: 0;
-  border-left: 6px solid #ffb600;
-}
-.workshop-teaser .eyebrow {
-  color: #ffd66f;
-}
-.workshop-teaser h2 {
-  color: white;
-}
-.workshop-teaser .button {
-  background: #ffbf24;
-  color: #00205b;
-}
-.workshop blockquote,
 .contrast,
 .risk-caution {
   margin: 16px 0;
@@ -134,14 +115,10 @@ main .hero.v2-hero {
   border-left: 4px solid #007b85;
   border-radius: 0 12px 12px 0;
 }
-.workshop blockquote {
-  white-space: pre-line;
-}
 .contrast h3:first-child {
   margin-top: 0;
 }
 .contrast h3:not(:first-child),
-.workshop h3,
 .critical h3 {
   margin-top: 1.2em;
 }
@@ -156,8 +133,7 @@ main .hero.v2-hero {
   display: inline-block;
   padding: 5px 0;
 }
-.map-do,
-.paired {
+.map-do {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
@@ -174,16 +150,6 @@ main .hero.v2-hero {
   background: #e2e9fa;
 }
 .system-map .map-cycle > button:nth-child(4) {
-  color: var(--n);
-}
-.paired > div {
-  padding: 14px;
-  background: #f0f7f7;
-  border-radius: 12px;
-}
-.paired strong {
-  display: block;
-  font-size: 1.25em;
   color: var(--n);
 }
 .historical {
@@ -340,7 +306,6 @@ body:has(.save-error:not([hidden])) #save-status {
   .map-row {
     grid-template-columns: 1fr;
   }
-  .paired,
   .factor-grid {
     grid-template-columns: 1fr;
   }
@@ -398,11 +363,5 @@ body:has(.save-error:not([hidden])) #save-status {
   .historical,
   .practice-link {
     display: none !important;
-  }
-  .workshop-teaser,
-  .workshop-teaser h2,
-  .workshop-teaser .eyebrow {
-    background: white;
-    color: #00205b;
   }
 }

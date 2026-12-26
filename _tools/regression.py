@@ -43,7 +43,13 @@ def public(t, url):
         assert t.locator('.notice time').get_attribute('datetime') == '2026-12-24'
         assert t.locator('.notice a').get_attribute('href').startswith('https://www.sencamer.gob.ve/')
         assert not t.locator('a[href^="mailto:"]').count()
-        assert 'en consulta pública' not in t.content().lower()
+        source = t.content().lower()
+        assert 'en consulta pública' not in source
+        assert not any(x in source for x in ('horizonte', '#study/taller', 'caso ficticio', 'data-example'))
+        if path.startswith('/capitulos/'):
+            assert t.locator('.unit .callout h3').all_text_contents() == ['Pregunta de análisis'] * t.locator('.card.unit').count()
+        if path=='/':
+            assert 'Guía de estudio y análisis' in t.text_content('#home')
         assert t.evaluate('document.documentElement.scrollWidth <= innerWidth')
         t.evaluate('''() => {
           const assert=(ok,d)=>{if(!ok)throw Error(d)};
@@ -106,6 +112,7 @@ def storage(t, url):
     t.reload()
     t.click('#home [data-v2="resume"]')
     assert t.input_value('#unit-note') == 'Mi apunte'
+    assert t.inner_text('.v2-steps [aria-current=step]') == '5. Análisis'
     t.click('#study-detail [data-stage="6"]')
     assert t.locator('.question .correct').count()==1 and t.locator('.question .incorrect').count()==1
     t.goto(url+'/#practice/iperc')
@@ -163,6 +170,11 @@ def lessons(t,url):
           click('#study-detail [data-stage="'+s+'"]');
           if(saved().last.stage!==s)throw Error('etapa '+u.ref+' '+s);
           if(s===1&&!document.querySelector('#v2-lesson-body .contrast'))throw Error('contraste '+u.ref);
+          if(s===4){
+            const body=document.getElementById('v2-lesson-body');
+            if(body.querySelector('h3').textContent!==u.analysis || !body.textContent.includes(u.guide)
+              || !body.querySelector('#unit-note') || u.example)throw Error('análisis '+u.ref);
+          }
           n++;
         }
         const before=order();
@@ -197,7 +209,42 @@ def lessons(t,url):
     t.reload()
     assert order==t.locator(selector).evaluate_all('a=>a.map(x=>x.dataset.choice)')
     assert t.locator('[data-q="q1"][aria-pressed="true"]').get_attribute('data-choice')=='2'
-    print('245 etapas · 70 preguntas · 210 alternativas. Orden estable y avance conservado')
+    print('35 preguntas de análisis · 245 etapas · 70 preguntas · 210 alternativas. Orden estable y avance conservado')
+
+
+def fixture(t, lab):
+    # Datos exclusivos de la prueba. El sitio no incluye ejercicios resueltos.
+    t.evaluate('''lab=>{
+      const set=(k,v)=>{
+        const el=document.getElementById(k);
+        if(!el)throw Error(k);
+        if(el.type==='checkbox')el.checked=!!v;
+        else el.value=v;
+        el.dispatchEvent(new Event('input',{bubbles:true}));
+      };
+      if(lab==='training')document.querySelector('[data-add-hours]').click();
+      for(const el of document.querySelectorAll('#practice [data-draft]')){
+        if(el.type==='checkbox')set(el.id,el.id==='month-0');
+        else if(el.type==='date')set(el.id,'2027-01-01');
+        else if(el.type==='number')set(el.id,el.id==='plan-2'?2027:4);
+        else if(el.tagName==='SELECT')set(el.id,el.options[1].value);
+        else set(el.id,'Prueba '+el.id);
+      }
+      if(lab==='training'){
+        for (const i of [0,1]){
+          const row={code:'OP-0'+(i+1),year:2027,quarter:'T1',planned:16,done:i?16:12};
+          for(const [k,v] of Object.entries(row))set('hours-'+i+'-'+k,v);
+        }
+      }
+      if(lab==='iperc'){
+        set('qual-p','2');
+        set('qual-c','2');
+        for(const prefix of ['initial','residual']){
+          const n=prefix==='initial'?2:1;
+          for(const [k,v] of Object.entries({n:8,B:n,C:n,D:3,S:3}))set(prefix+'-'+k,v);
+        }
+      }
+    }''',lab)
 
 
 def lab_tests(t,url):
@@ -206,7 +253,10 @@ def lab_tests(t,url):
     assert len(set(ids))==13
     for lab in ids:
         t.goto(url+'/#practice/'+lab)
-        t.click('[data-example]')
+        assert t.locator('[data-example]').count()==0
+        assert t.evaluate('''()=> Array.from(document.querySelectorAll(
+          '#practice textarea[data-draft],#practice input[data-draft][type=text]')).every(x=>!x.value)'''),lab
+        fixture(t,lab)
         if lab=='plan':t.click('[data-add-plan]')
         if lab=='training':
             assert 'faltan 4 h' in t.inner_text('#hours-0-result')
@@ -288,14 +338,15 @@ def navigation(t,url):
     t.click('[data-nav="home"]')
     t.click('#home [data-v2="critical"]')
     assert t.locator('.critical details').count()==6 and not t.locator('.historical').evaluate('e=>e.open')
-    t.click('.critical [data-v2="workshop"]')
-    t.click('.workshop summary')
-    assert '80 %' in t.inner_text('.paired') and '75 %' in t.inner_text('.paired')
-    assert t.locator('.workshop [data-lab-open]').count()==3
-    assert 'https://wa.me/?text=' in t.locator('.workshop a[target=_blank]').first.get_attribute('href')
+    t.click('.critical [data-v2="study"]')
+    assert t.is_visible('#v2-search')
+    t.goto(url+'/#study/taller')
+    t.wait_for_url(url+'/#study')
+    assert t.is_visible('#v2-search') and not t.locator('[data-v2="workshop"]').count()
+    assert not t.locator('a[href^="https://wa.me/?text="]').count()
     t.goto(url+'/#annex/C')
     assert 'A = 2' in t.inner_text('#annex-detail')
-    print('Mapa del sistema, observaciones, anexo C y debate de Taller Horizonte')
+    print('Mapa del sistema, observaciones, anexo C y redirección de enlaces antiguos')
 
 
 def main():
@@ -315,6 +366,8 @@ def main():
         storage(t,url)
         searches(t,url)
         lessons(t,url)
+        t.evaluate('localStorage.clear()')
+        t.reload()
         lab_tests(t,url)
         risk_tests(t,url)
         navigation(t,url)

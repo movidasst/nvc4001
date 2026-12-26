@@ -69,7 +69,7 @@
       cite('calidad', 'art. 4, nums. 19 y 22') + ' · ' + cite('ley', 'art. 63'),
     ],
     program: [
-      'El empleador debe elaborar e implementar un Programa de Seguridad y Salud en el Trabajo (PSST) específico para sus procesos. El SSST lo prepara con participación y consulta previa al CSSL. Tras la aprobación del Comité, corresponde presentarlo ante INPSASEL. El plan anual y el manual de ejemplo son documentos de apoyo.',
+      'El empleador debe elaborar e implementar un Programa de Seguridad y Salud en el Trabajo (PSST) específico para sus procesos. El SSST lo prepara con participación y consulta previa al CSSL. Tras la aprobación del Comité, corresponde presentarlo ante INPSASEL. El plan anual y el modelo de manual del anexo E son documentos de apoyo.',
       cite('ley', 'art. 61') + ' · ' + cite('reg', 'arts. 81 y 82'),
     ],
     incident: [
@@ -137,12 +137,12 @@
   const links = {
     1: [
       'voluntary',
-      'Elige un objetivo de tu organización y explica qué obligación seguiría vigente si decidiera prescindir de este modelo.',
+      'Distingue la finalidad preventiva del proyecto de las obligaciones legales aplicables con independencia del modelo de gestión elegido.',
       'adopción voluntaria obligatoriedad requisitos legales reglamentación',
     ],
     2: [
       'voluntary',
-      'Compara un taller y una clínica. ¿Qué procesos y obligaciones específicas debe identificar cada uno?',
+      'Contrasta el ámbito de aplicación del proyecto con el de las disposiciones venezolanas citadas.',
       'campo de aplicación norma voluntaria',
     ],
     3: [
@@ -153,7 +153,7 @@
     ],
     '4.1–4.8': [
       'incident',
-      'Clasifica un atasco que interrumpe la línea primero sin lesión y después con lesión. Explica qué fuente usas y qué trámites corresponde revisar.',
+      'Compara las definiciones de incidente y accidente de trabajo. Identifica la fuente de cada término y los trámites que corresponden a cada clasificación.',
       'accidente de trabajo cuasi accidente casi accidente incidente ISO 45001 3.35 procesos peligrosos',
     ],
     '4.9–4.10': [
@@ -164,13 +164,13 @@
     ],
     5.1: [
       'diagnosis',
-      'Compara cómo cambia la exposición cuando se acorta el turno o escasean repuestos.',
+      'Revisa qué aspectos del contexto pueden modificar la exposición y cómo influyen en las prioridades de prevención.',
       'organización del trabajo procesos peligrosos',
       'context',
     ],
     5.2: [
       'participation',
-      'Registra una necesidad de los operadores, la obligación aplicable y la respuesta acordada.',
+      'Distingue las necesidades de los trabajadores, los requisitos que las respaldan y los mecanismos de respuesta.',
       'partes interesadas consulta',
       'context',
     ],
@@ -194,31 +194,31 @@
     ],
     6.4: [
       'service',
-      'Si la dirección discrepa del criterio del SSST, ¿cómo documentarías el fundamento técnico, las opiniones y la decisión sin presionar al equipo?',
+      'Analiza las garantías de independencia técnica del SSST y cómo se documentan sus recomendaciones y las decisiones de la dirección.',
       'autonomía independencia profesional discrepancia técnica',
       'roles',
     ],
     '7.1–7.5': [
       'participation',
-      'Documenta una discrepancia entre operadores y responsables de producción. Registra la respuesta del SSST y cómo se preservó su independencia profesional.',
+      'Identifica los mecanismos de consulta y participación. Revisa cómo se recogen, evalúan y responden las propuestas de los trabajadores.',
       'delegados de prevención independencia profesional consulta previa',
       'roles',
     ],
     '8.1–8.2': [
       'policy',
-      'Compara la única línea de firma del ejemplo del anexo A con las firmas previstas en 8.2.1.2. Comprueba también el acta de consulta y la fecha de revisión.',
+      'Compara la única línea de firma del modelo del anexo A con las firmas previstas en 8.2.1.2. Comprueba también el acta de consulta y la fecha de revisión.',
       'firma endoso delegados de prevención revisión anual',
       'policy',
     ],
     '8.3–8.4': [
       'refusal',
-      'Si un trabajador interrumpe una tarea por peligro inminente, ¿a quién informa y quién determina cuándo se reanuda? Propón cómo dejar constancia de la decisión.',
+      'Analiza el derecho a interrumpir la actividad ante un peligro inminente. Identifica a quién se informa y quién determina la reanudación.',
       'retiro interrupción paralización negativa sanciones medidas disciplinarias riesgo grave e inminente 53.5',
       'policy',
     ],
     '9.1–9.2': [
       'diagnosis',
-      'Reconstruye el trabajo de cada turno y contrasta los hallazgos del diagnóstico con la validación en asamblea.',
+      'Contrasta la descripción de los procesos de trabajo con los hallazgos del diagnóstico y su validación en asamblea.',
       'procesos peligrosos proceso peligroso línea base asamblea',
       'diagnosis',
     ],
@@ -242,13 +242,13 @@
     ],
     '9.5.4–9.5.5': [
       'emergency',
-      'Antes de comprar un equipo comprueba si altera los escenarios de emergencia o los recursos de respuesta.',
+      'Identifica cómo se relacionan los criterios de compra con la preparación y los recursos para emergencias.',
       'contingencia adquisiciones suministros',
       'change',
     ],
     10.1: [
       'plan',
-      'Vincula una partida aprobada con la actividad ejecutada. Comprueba qué recurso llegó al turno y en qué fecha.',
+      'Compara los recursos presupuestados, los disponibles y los utilizados. Analiza cómo se documenta su relación con las actividades preventivas.',
       'presupuesto personas medios financiación',
       'plan',
     ],
@@ -260,55 +260,55 @@
     ],
     10.3: [
       'participation',
-      'Recoge una propuesta del turno, comunica la decisión y comprueba si se entendió.',
+      'Revisa el procedimiento para comunicar decisiones, responder a las propuestas y verificar la comprensión.',
       'difusión sugerencias consultas',
       'roles',
     ],
     10.4: [
       'privacy',
-      'Usa datos ficticios o agregados. Ensaya cómo responder al titular y cómo impedir que terceros vean datos individuales de salud.',
+      'Examina los criterios de acceso del titular y las medidas para preservar la confidencialidad de los datos individuales de salud.',
       'acceso a registros confidencialidad datos personales salud historia médica conservación retención',
       'manual',
     ],
     11.1: [
       'plan',
-      'Selecciona una actividad vencida. Compara lo previsto con la ejecución y documenta cómo resolverás la brecha.',
+      'Distingue la ejecución, el seguimiento de los plazos y el tratamiento de las desviaciones del plan.',
       'cumplimiento legislación nacional ejecución PSST',
       'plan',
     ],
     11.2: [
       'control',
-      'Compara un control instalado con lo que observan quienes hacen la tarea. Define una prueba funcional y quién la verifica.',
+      'Analiza qué aportan la observación del trabajo, las pruebas de funcionamiento y la participación de los trabajadores a la evaluación de los controles.',
       'IPERC control operacional procesos peligrosos medidas preventivas',
       'hierarchy',
     ],
     11.3: [
       'participation',
-      'Para un cambio temporal, identifica a quién consultar, qué evaluar antes y qué comprobar al volver a la configuración habitual.',
+      'Contrasta la evaluación previa de cambios temporales y permanentes. Revisa qué se verifica al restablecer las condiciones anteriores.',
       'cambio temporal permanente equipos',
       'change',
     ],
     11.4: [
       'equipment',
-      'Añade criterios de aceptación a la orden de compra y comprueba la adecuación del equipo con sus operadores.',
+      'Distingue las especificaciones de compra, los criterios de aceptación y la verificación de la adecuación del equipo a las personas que lo utilizarán.',
       'adquisiciones proveedores especificaciones',
       'change',
     ],
     11.5: [
       'contractors',
-      'Identifica un riesgo compartido en el área de trabajo. Acuerda quién informa, coordina y verifica cada medida.',
+      'Delimita las responsabilidades de información, coordinación y verificación ante riesgos compartidos.',
       'subcontratistas intermediarias contratación',
       'roles',
     ],
     11.6: [
       'emergency',
-      'Tras el simulacro identifica una demora, acuerda una acción y verifica si la respuesta mejora.',
+      'Analiza cómo se relacionan los resultados de los simulacros con la revisión del plan de emergencias.',
       'contingencia primeros auxilios emergencia simulacro',
       'corrective',
     ],
     12.1: [
       'review',
-      'Lee dos indicadores juntos. ¿Cuántos resguardos se verificaron a tiempo y cuántos de los verificados funcionaron?',
+      'Compara los criterios de cumplimiento y de eficacia. Examina el numerador, el denominador y el período de medición de cada indicador.',
       'indicadores en pares cumplimiento eficacia',
       'indicators',
     ],
@@ -338,7 +338,7 @@
     ],
     13.3: [
       'incident',
-      'En un suceso con lesión, identifica quién comunica, quién declara y quién investiga. Conserva la evidencia y comprueba la eficacia de las medidas.',
+      'Distingue las responsabilidades de comunicación, declaración e investigación. Comprueba qué evidencia se conserva y cómo se verifica la eficacia de las medidas.',
       'incidente accidente de trabajo notificación declaración investigación 3.35 ISO 45001',
       'corrective',
     ],
@@ -383,10 +383,10 @@
   const measurement =
     'Si el riesgo amerita medición, el numeral 9.5.2.3 pide un laboratorio competente, instrumentos calibrados y trazabilidad demostrable. La matriz por sí sola no acredita la medición.';
   const ipercHelp =
-    '<div class="contrast"><h3>¿Ocho personas significan A = 8?</h3><p>Usa el índice de la tabla C.6. De 1 a 3 personas corresponde A = 1, de 4 a 12 corresponde A = 2 y con más de 12 corresponde A = 3.</p><p>Para ocho personas en el corte de perfiles, IP = 2 + 2 + 2 + 3 = 9. Con severidad 3, NR = 27 (intolerable). Mejorar procedimientos y capacitación daría (2 + 1 + 1 + 3) × 3 = 21 (importante). El riesgo previsto todavía impide iniciar la tarea.</p><h3>¿Qué significa un resultado de 6?</h3><p>' +
+    '<div class="contrast"><h3>¿Cómo se determina el índice A?</h3><p>Usa el índice de la tabla C.6. De 1 a 3 personas corresponde A = 1, de 4 a 12 corresponde A = 2 y con más de 12 corresponde A = 3.</p><p>A representa el índice del intervalo. Para calcular la probabilidad se suman los índices A, B, C y D. El nivel de riesgo resulta de multiplicar esa suma por la severidad.</p><h3>¿Cómo se interpreta el intervalo de 5 a 8?</h3><p>' +
     indexWarning +
-    '</p><h3>¿Qué fila de C.5 corresponde a IP = 5?</h3><p>' +
-    methodWarning +
+    '</p><h3>¿Son equivalentes los métodos de valoración?</h3><p>' +
+    'La tabla C.5 combina categorías cualitativas. La tabla C.6 asigna índices para el cálculo. El proyecto no define una conversión automática entre ambos métodos.' +
     '</p><p>' +
     measurement +
     '</p></div>';

@@ -166,7 +166,7 @@
     'Requisito',
     'Visualiza',
     'Implementa',
-    'Caso',
+    'Análisis',
     'Evidencias',
     'Aplica',
   ];
@@ -221,23 +221,22 @@
   function routeTo(r, replace = false) {
     persistDraft();
     route = r;
-    const path = r.workshop
-      ? '#study/taller'
-      : '#' +
-        r.tab +
-        (r.unit
-          ? '/' + encodeURIComponent(r.unit) + '/' + (r.stage ?? 0)
-          : r.chapter
-            ? '/cap-' + r.chapter
-            : r.letter
-              ? '/' + r.letter
-              : r.lab
-                ? '/' + r.lab
-                : r.critical
-                  ? '/observaciones'
-                  : r.glossary
-                    ? '/glosario'
-                    : '');
+    const path =
+      '#' +
+      r.tab +
+      (r.unit
+        ? '/' + encodeURIComponent(r.unit) + '/' + (r.stage ?? 0)
+        : r.chapter
+          ? '/cap-' + r.chapter
+          : r.letter
+            ? '/' + r.letter
+            : r.lab
+              ? '/' + r.lab
+              : r.critical
+                ? '/observaciones'
+                : r.glossary
+                  ? '/glosario'
+                  : '');
     if (location.hash !== path) {
       if (replace) history.replaceState(null, '', path);
       else history.pushState(null, '', path);
@@ -251,7 +250,6 @@
       const qs = new URLSearchParams(params);
       return { tab: 'study', q: cap(qs.get('q'), 120), phase: qs.get('fase') || '' };
     }
-    if (path === 'study/taller') return { tab: 'study', workshop: true };
     const tab = sections.includes(p[0]) ? p[0] : 'home';
     if (tab === 'study' && p[1] === 'glosario') return { tab, glossary: true };
     if (tab === 'study' && p[1]?.startsWith('cap-')) return { tab, chapter: Number(p[1].slice(4)) };
@@ -262,6 +260,7 @@
       } catch (e) {}
       if (keys.has(u))
         return { tab, unit: u, stage: Math.max(0, Math.min(6, Math.trunc(Number(p[2])) || 0)) };
+      history.replaceState(null, '', '#study');
     }
     if (tab === 'progress' && p[1] === 'observaciones') return { tab, critical: true };
     if (tab === 'annex' && Object.hasOwn(annexDetail, p[1])) return { tab, letter: p[1] };
@@ -290,8 +289,7 @@
         renderHome();
         break;
       case 'study':
-        if (route.workshop) renderWorkshop();
-        else if (route.glossary) renderGlossary();
+        if (route.glossary) renderGlossary();
         else if (route.unit) renderUnit();
         else if (route.chapter) renderChapter(route.chapter);
         else renderStudy();
@@ -350,13 +348,12 @@
   function renderHome() {
     const p = Math.round((progressCount() / units.length) * 100);
     $('home').innerHTML =
-      '<div class="hero v2-hero"><div><p class="eyebrow">Guía de estudio · Venezuela</p><h1>NVC COVENIN<br>4001:2026</h1><p>Estudia el proyecto de gestión de seguridad y salud en el trabajo. Explora sus 35 unidades y pon a prueba tus decisiones en Taller Horizonte.</p><div class="actions"><button class="button" data-v2="resume">Continuar estudio</button><button class="button secondary" data-v2="critical">Lectura crítica</button></div><button class="text-action" data-v2="study">Explorar capítulos y numerales →</button></div>' +
+      '<div class="hero v2-hero"><div><p class="eyebrow">Guía de estudio y análisis · Venezuela</p><h1>NVC COVENIN<br>4001:2026</h1><p>Estudia los 13 capítulos del proyecto de gestión de seguridad y salud en el trabajo. Contrasta sus numerales con la legislación venezolana y anota tus conclusiones.</p><div class="actions"><button class="button" data-v2="resume">Continuar estudio</button><button class="button secondary" data-v2="critical">Lectura crítica</button></div><button class="text-action" data-v2="study">Explorar capítulos y numerales →</button></div>' +
       scene(0, 'hero-scene') +
       '</div>' +
       '<div class="stats"><div class="stat"><b>35</b><span>Unidades</span></div><div class="stat"><b>13 + 5</b><span>Capítulos y anexos</span></div><div class="stat"><b>' +
       p +
       '%</b><span>Superadas</span></div></div>' +
-      '<section class="card workshop-teaser"><p class="eyebrow">Caso para el grupo · Taller Horizonte</p><h2>¿El taller puede demostrar que cumple?</h2><p>En la línea de corte hay diez resguardos. ¿Cómo comprobarías que protegen a quienes trabajan en el último turno?</p><button class="button" data-v2="workshop">Abrir actividad para WhatsApp</button></section>' +
       '<section class="card"><p class="eyebrow">Mapa del SGSST</p><h2>Explora el sistema por capítulos</h2><p class="muted">Agrupación didáctica según el ciclo de mejora continua.</p><div class="system-map"><button data-chapter="5">Contexto · 5</button><div class="map-arrow" aria-hidden="true">↓</div><div class="map-row"><button data-chapter="6">Liderazgo · 6</button><button data-chapter="7">Participación · 7</button><button data-chapter="8">Política · 8</button></div><div class="map-arrow" aria-hidden="true">↓</div><div class="map-cycle"><button data-chapter="9">Planificar · 9</button><div class="map-do"><button data-chapter="10">Hacer · 10<br>Apoyo</button><button data-chapter="11">Hacer · 11<br>Operación</button></div><button data-chapter="13">Actuar · 13</button><button data-chapter="12">Verificar · 12</button></div></div></section>' +
       '<div class="grid two"><section class="card">' +
       scene(1) +
@@ -364,53 +361,6 @@
       scene(3) +
       '<h2>Retoma tus apuntes</h2><p>Consulta las etapas visitadas y descarga tus notas personales.</p><button class="button secondary" data-v2="progress">Mi avance y notas</button></section></div>' +
       community();
-  }
-  const invitation =
-    'En Taller Horizonte, los operadores cuentan que al final del turno tienen menos tiempo para resolver los atascos de la línea. La empresa presenta una matriz IPERC, un plan y un manual. ¿Cómo comprobarías si el PSST atiende lo que pasa en ese turno? Cita un numeral del proyecto y una referencia venezolana.';
-  function renderWorkshop() {
-    $('study-list').hidden = false;
-    $('study-detail').hidden = true;
-    const message =
-      'Taller Horizonte · Caso ficticio de La Movida de SST+\n\n' +
-      invitation +
-      '\n\nhttps://nvc4001.movidasst.com/#study/taller';
-    $('study-list').innerHTML =
-      '<button class="button secondary" data-v2="study">← Estudiar</button><section class="card workshop"><p class="eyebrow">Taller Horizonte · Discusión en grupo</p><h2>¿El taller puede demostrar que cumple?</h2><p>En este taller ficticio de fabricación metálica trabajan 32 personas.</p>' +
-      '<h3>Antes de debatir</h3><p>Un proceso peligroso puede surgir de la interacción de las personas con los materiales, los equipos y la organización del trabajo. La evaluación orienta los controles. El Programa de Seguridad y Salud en el Trabajo (PSST) organiza acciones y seguimiento con la participación de los trabajadores.</p>' +
-      '<h3>Pregunta para WhatsApp</h3><blockquote id="group-text">' +
-      safe(invitation) +
-      '</blockquote><div class="actions"><button data-v2="copy-case" class="button">Copiar mensaje</button><a class="button secondary" target="_blank" rel="noopener noreferrer" href="https://wa.me/?text=' +
-      encodeURIComponent(message) +
-      '">Abrir WhatsApp</a></div><p id="copy-feedback" role="status"></p>' +
-      '<details class="annex-fold"><summary>Pauta para quien modera</summary><h3>1. Reconstruye la actividad</h3><p>Compara los ritmos de producción y el tiempo disponible en cada turno con los operadores. Pide evidencia del aporte de los delegados y de la validación de la información en asamblea general.</p>' +
-      '<h3>2. Sigue una medida del PSST</h3><p>Desde el diagnóstico hasta la verificación, identifica responsable, recursos, frecuencia, evidencia y criterio de eficacia. Comprueba las actas de aprobación y el trámite ante INPSASEL. Incluye el seguimiento de la jornada, los descansos y el uso del tiempo libre.</p>' +
-      '<h3>3. Lee dos indicadores juntos</h3><p>Se verificaron ocho de los diez resguardos al cierre del plazo y seis de los ocho superaron la prueba funcional. ¿Qué mide cada porcentaje?</p><div class="paired"><div><strong>8 de 10 = 80 %</strong>Verificados en plazo · cumplimiento del plan</div><div><strong>6 de 8 = 75 %</strong>Superaron la prueba · eficacia entre los verificados</div></div>' +
-      '<p>¿Qué harías con los dos que fallaron y con los dos pendientes? Separa los fallos conocidos de la falta de evidencia. Corrige y vuelve a comprobar los primeros. Verifica los pendientes sin presumir su eficacia. Evita la exposición mientras falte protección eficaz.</p><p class="hint">La lectura en pares es una propuesta didáctica de La Movida de SST+.</p></details>' +
-      '<h3>Fuentes para el debate</h3><p>Proyecto 9.2.3, 9.3.1.5, 11.2 y 12.1.3. ' +
-      R.cite('nt', 'arts. 11, 14, 17 y 18') +
-      ' · ' +
-      R.cite('reg', 'arts. 81 y 82') +
-      '.</p><div class="actions">' +
-      ['diagnosis', 'plan', 'indicators']
-        .map(
-          (k) =>
-            '<button class="button secondary" data-lab-open="' + k + '">' + labTitles[k] + '</button>',
-        )
-        .join('') +
-      '</div></section>';
-    $('group-text').dataset.message = message;
-  }
-  async function copyCase() {
-    const el = $('group-text'),
-      feedback = $('copy-feedback');
-    try {
-      await navigator.clipboard.writeText(el.dataset.message);
-      feedback.textContent = 'Mensaje y enlace copiados.';
-    } catch {
-      el.textContent = el.dataset.message;
-      window.getSelection().selectAllChildren(el);
-      feedback.textContent = 'Texto seleccionado. Usa la opción Copiar del dispositivo.';
-    }
   }
   function unitCount(n) {
     return n === 1 ? '1 unidad' : n + ' unidades';
@@ -484,11 +434,7 @@
       '3 / 9.3',
       'Programa de Seguridad y Salud en el Trabajo. Referencia legal citada en el proyecto; el programa se articula con la planificación del sistema, pero no agota todo el SGSST.',
     ],
-    [
-      'Peligro',
-      '4.4 · remite a ISO 45001',
-      'Fuente o situación con potencial de causar daño. Ejemplo: partes móviles accesibles.',
-    ],
+    ['Peligro', '4.4 · remite a ISO 45001', 'Fuente o situación con potencial de causar daño.'],
     [
       'Exposición',
       'Anexo C, C.4',
@@ -625,7 +571,8 @@
           u.concept,
           u.requirement,
           u.steps.join(' '),
-          u.example,
+          u.analysis,
+          u.guide,
           u.evidence,
           u.question,
           task,
@@ -641,10 +588,13 @@
         : annexes.filter((a) =>
             normalize('anexo ' + a.join(' ') + ' ' + JSON.stringify(annexDetail[a[0]])).includes(q),
           );
-    count.textContent = [
-      us.length ? unitCount(us.length) : '',
-      aa.length ? (aa.length === 1 ? '1 anexo' : aa.length + ' anexos') : '',
-    ].filter(Boolean).join(' y ') || 'Sin resultados';
+    count.textContent =
+      [
+        us.length ? unitCount(us.length) : '',
+        aa.length ? (aa.length === 1 ? '1 anexo' : aa.length + ' anexos') : '',
+      ]
+        .filter(Boolean)
+        .join(' y ') || 'Sin resultados';
     results.innerHTML =
       us.map((u) => unitCard(u).replace('data-unit=', 'data-found="1" data-unit=')).join('') +
         aa
@@ -895,10 +845,11 @@
         '</ol>';
     if (st === 4)
       h +=
-        scene(sceneFor(u)) +
-        '<h3>Caso Taller Horizonte</h3><p>' +
-        safe(u.example) +
-        '</p><label for="unit-note">Reflexión: ¿cómo lo aplicarías a tu organización?</label><textarea id="unit-note" maxlength="5000" placeholder="Anota decisiones, responsables y criterios de verificación.">' +
+        '<h3>' +
+        safe(u.analysis) +
+        '</h3><p>' +
+        safe(u.guide) +
+        '</p><label for="unit-note">Mis notas de análisis</label><textarea id="unit-note" maxlength="5000" placeholder="Cita el numeral, explica tu interpretación y señala qué evidencia la respalda.">' +
         safe(state.notes[u.ref] || '') +
         '</textarea><p class="hint">Nota local. No incluyas datos personales ni de salud.</p>';
     if (st === 5)
@@ -963,7 +914,7 @@
         )
         .join('') +
       R.annexHelp(a[0]) +
-      '<div class="callout"><h3>Aplica lo aprendido</h3><p>' +
+      '<div class="callout"><h3>Pregunta de análisis</h3><p>' +
       safe(a[5]) +
       '</p><button class="button" data-lab-open="' +
       target +
@@ -1001,7 +952,7 @@
   }
   function actionLab(extra = '') {
     return (
-      '<div class="actions"><button class="button secondary" data-v2="print">Imprimir ejercicio</button><button class="button secondary" data-example>Ejemplo ficticio</button>' +
+      '<div class="actions"><button class="button secondary" data-v2="print">Imprimir ejercicio</button>' +
       extra +
       '<button class="button" data-download>Descargar CSV</button><button class="button secondary" data-clear>Limpiar ejercicio</button></div><p class="hint" id="save-status" role="status"></p>'
     );
@@ -1060,34 +1011,43 @@
     [
       'Eliminar',
       'Retirar la fuente de peligro.',
-      'Suprimir una operación que requiere contacto con una parte peligrosa.',
+      '¿Qué permitiría comprobar que se ha eliminado la fuente del peligro?',
     ],
     [
       'Sustituir',
       'Reemplazar por alternativa menos peligrosa.',
-      'Seleccionar producto menos peligroso tras evaluación.',
+      '¿Cómo se comparan los riesgos existentes con los que introduce la alternativa?',
     ],
-    ['Ingeniería', 'Control en fuente o medio.', 'Aislar ruido en origen y verificar su eficacia.'],
+    [
+      'Ingeniería',
+      'Control en fuente o medio.',
+      '¿Cómo se verifica la reducción de la exposición en las condiciones de trabajo?',
+    ],
     [
       'Administrativo',
       'Organización, procedimientos y exposición.',
-      'Definir acceso, formación y métodos seguros.',
+      '¿De qué decisiones y acciones de las personas depende la eficacia de la medida?',
     ],
     [
       'EPP',
       'Protección complementaria o última medida.',
-      'Seleccionar protección adecuada al riesgo residual.',
+      '¿Qué riesgo permanece y cómo se comprueba que la protección es adecuada?',
     ],
   ];
   function riskField(prefix) {
     return (
       '<div class="factor-grid">' +
-      field(prefix + '-n', 'Personas expuestas', 'number', 'Ej. 8') +
+      field(prefix + '-n', 'Personas expuestas', 'number') +
       '<div class="factor-key" id="' +
       prefix +
       '-key" aria-live="polite"></div>' +
-      field(prefix + '-freq', 'Frecuencia de exposición', 'text', 'Ej. 3 veces por turno') +
-      field(prefix + '-duration', 'Duración por exposición', 'text', 'Ej. 40 minutos') +
+      field(prefix + '-freq', 'Frecuencia de exposición', 'text', 'Indica la frecuencia y el período') +
+      field(
+        prefix + '-duration',
+        'Duración por exposición',
+        'text',
+        'Indica la duración y la unidad de tiempo',
+      ) +
       Object.entries(factorLabels)
         .map(
           ([k, v]) =>
@@ -1152,12 +1112,7 @@
             );
           const numeric = ['planned', 'done', 'year'].includes(k);
           const limits = k === 'year' ? 'min="1900" max="2200" step="1"' : 'min="0" step="any"';
-          const input = field(
-            key,
-            hourLabels[k],
-            numeric ? 'number' : 'text',
-            k === 'code' ? 'Ej. OP-01' : '',
-          );
+          const input = field(key, hourLabels[k], numeric ? 'number' : 'text');
           return numeric ? input.replace('type="number"', 'type="number" ' + limits) : input;
         })
         .join('') +
@@ -1387,7 +1342,7 @@
               safe(x[0]) +
               '</summary><p>' +
               safe(x[1]) +
-              '</p><p><b>Ejemplo:</b> ' +
+              '</p><p>' +
               safe(x[2]) +
               '</p></details>',
           )
@@ -1412,22 +1367,19 @@
         scene(
           id === 'indicators' || id === 'audit' || id === 'corrective' ? 3 : id === 'change' ? 2 : 0,
         ) +
-        spec[5]
+        spec[4]
           .map((x, i) =>
             field('f-' + i, x, id === 'indicators' && [1, 2].includes(i) ? 'number' : 'textarea'),
           )
           .join('') +
         (id === 'training' ? training() : '') +
         (id === 'indicators'
-          ? '<div id="indicator-result" class="result"></div><button class="text-action" data-v2="workshop">Comparar cumplimiento y eficacia en Taller Horizonte →</button>'
+          ? '<div id="indicator-result" class="result"></div><p class="hint">¿Qué permite concluir este indicador sobre el cumplimiento del plan? ¿Qué datos adicionales necesitas para evaluar su eficacia?</p>'
           : id === 'policy' || id === 'roles' || id === 'manual'
             ? '<div id="lab-preview" class="result" aria-live="polite"></div>'
             : '') +
         actionLab();
     }
-    if (['diagnosis', 'plan'].includes(id))
-      h +=
-        '<button class="text-action" data-v2="workshop">Debatir el caso de Taller Horizonte →</button>';
     host.innerHTML = base + h + '</div>';
     restoreDraft();
     refreshLab();
@@ -1611,7 +1563,7 @@
       if (preview)
         preview.innerHTML =
           '<h3>Vista previa del ejercicio</h3>' +
-          spec[5]
+          spec[4]
             .map(
               (label, i) =>
                 '<p><b>' +
@@ -1662,93 +1614,6 @@
             .join(''));
   }
   let editPlan = -1;
-  function fillExample() {
-    const id = currentLab,
-      d = {};
-    if (
-      Object.values(getDraft()).some((v) => v !== '' && v !== false) &&
-      !confirm('¿Sustituir el borrador actual por un ejemplo ficticio?')
-    )
-      return;
-    $('practice')
-      .querySelectorAll('[data-draft]')
-      .forEach((e) => {
-        if (e.type === 'checkbox') e.checked = false;
-        else e.value = '';
-      });
-    editPlan = -1;
-    if (id === 'iperc') {
-      Object.assign(d, {
-        'risk-task': 'Operador · corte de perfiles',
-        'qual-p': '2',
-        'qual-c': '2',
-        'initial-freq': 'Varias veces por turno',
-        'initial-duration': '40 min',
-        'residual-freq': 'Varias veces por turno',
-        'residual-duration': '40 min',
-        'risk-hazard': 'Contacto con partes móviles durante manipulación',
-        'risk-event': 'Contacto / atrapamiento con lesión grave',
-        'risk-control': 'Resguardo y método seguro; mantenimiento verifica funcionamiento',
-        'risk-justify':
-          'B: procedimiento verificado; C: formación demostrada. No disminuir severidad sin fundamento.',
-      });
-      for (const [p, v] of [
-        ['initial', [8, 2, 2, 3, 3]],
-        ['residual', [8, 1, 1, 3, 3]],
-      ]) {
-        d[p + '-n'] = v[0];
-        ['B', 'C', 'D', 'S'].forEach((x, i) => (d[p + '-' + x] = v[i + 1]));
-      }
-    } else if (id === 'diagnosis') {
-      diag.forEach((x, i) => {
-        d['diag-ind-' + i] = 'Comprobar evidencia de ' + x;
-        d['diag-jud-' + i] = i % 3 === 0 ? 'No conforme' : 'Parcial (práctica)';
-        d['diag-ev-' + i] = 'Caso ficticio: revisar registros y entrevistar responsables';
-        d['diag-obs-' + i] = 'Definir brecha y responsable';
-      });
-      d['diag-legal'] = 'Revisar requisitos aplicables';
-      d['diag-risk'] = 'Guardas y ruido';
-      d['diag-health'] = 'Revisar resultados agregados sin información identificable';
-    } else if (id === 'plan') {
-      [
-        'Taller Horizonte',
-        '32',
-        '2027',
-        'Prevenir daños',
-        'Controlar ruido',
-        'Verificar 100% controles planificados',
-        'Controles verificados / planificados × 100',
-        'Según cotización',
-        'Mantenimiento y especialista',
-        'Evaluar aislamiento acústico',
-        'Jefatura mantenimiento',
-        'Taller',
-        '2027-03-31',
-        'Verificar eficacia según medición',
-      ].forEach((x, i) => (d['plan-' + i] = x));
-      d['month-0'] = true;
-      d['month-1'] = true;
-      d['month-2'] = true;
-      d['plan-state'] = 'Pendiente';
-    } else if (id === 'hierarchy') {
-      Object.assign(d, {
-        'hier-scenario': 'Ruido de esmerilado',
-        'hier-choice': 'Ingeniería: control en origen según evaluación',
-        'hier-reason': 'Evaluar sustitución y aislamiento; verificar exposición con método competente.',
-      });
-    } else specs.find((x) => x[0] === id)[6].forEach((x, i) => (d['f-' + i] = x));
-    if (id === 'training') {
-      [
-        ['OP-01', 2027, 'T1', 16, 12, 'Resolvió el caso', 'Observación pendiente'],
-        ['OP-02', 2027, 'T1', 18, 16, 'Demostración satisfactoria', 'Método verificado en el turno'],
-      ].forEach((row, i) => quarterKeys.forEach((k, j) => (d['hours-' + i + '-' + k] = row[j])));
-      $('training-rows').innerHTML = rowIds(d).map(hoursRow).join('');
-    }
-    state.drafts[id] = d;
-    restoreDraft();
-    persistDraft();
-    refreshLab();
-  }
   function csv(name, rows) {
     const s =
       '\uFEFF' +
@@ -1878,7 +1743,7 @@
     if (currentLab === 'training') {
       csv('NVC4001_training_practica.csv', [
         [R.status.label, 'Capacitación · NT-04-2023, art. 18, punto 1.1 · 16 h por persona y trimestre'],
-        ...specs.find((v) => v[0] === 'training')[5].map((name, i) => [name, val('f-' + i)]),
+        ...specs.find((v) => v[0] === 'training')[4].map((name, i) => [name, val('f-' + i)]),
         [...Object.values(hourLabels), 'Comparación con el mínimo trimestral'],
         ...trainingResults().map((row) => [...row.values, row.text]),
       ]);
@@ -1901,7 +1766,7 @@
   }
   function renderCritical() {
     $('progress').innerHTML =
-      '<button class="button secondary" data-v2="progress">← Mi avance</button><section class="card critical"><p class="eyebrow">Lectura crítica · 6 notas técnicas</p><h2>Observaciones al proyecto</h2><p>Contrasta el texto con las tablas, los ejemplos y la legislación venezolana. Estas notas son aportes didácticos independientes.</p>' +
+      '<button class="button secondary" data-v2="progress">← Mi avance</button><section class="card critical"><p class="eyebrow">Lectura crítica · 6 notas técnicas</p><h2>Observaciones al proyecto</h2><p>Contrasta los numerales con las tablas, los anexos y la legislación venezolana. Estas notas son aportes didácticos independientes.</p>' +
       observations
         .map(
           ([ref, title, text, href, label]) =>
@@ -1918,7 +1783,7 @@
             ' →</a></details>',
         )
         .join('') +
-      '<h3>¿Qué exige cada fuente?</h3><p>En la etapa Requisito de cada unidad encontrarás la propuesta, la referencia venezolana y una actividad.</p><div class="actions"><button class="button" data-v2="workshop">Debatir el caso del taller</button><a class="button secondary" href="/observaciones/">Versión para compartir</a></div></section>' +
+      '<h3>¿Qué exige cada fuente?</h3><p>En la etapa Requisito de cada unidad encontrarás la propuesta, la referencia venezolana y una orientación de lectura. En Análisis encontrarás una pregunta y espacio para tus notas.</p><div class="actions"><button class="button" data-v2="study">Estudiar por numeral</button><a class="button secondary" href="/observaciones/">Versión para compartir</a></div></section>' +
       R.archive;
   }
   function renderProgress() {
@@ -1966,7 +1831,6 @@
         btn?.focus({ preventScroll: true });
       } else if (d.addHours !== undefined) changeHours();
       else if (d.dropHours !== undefined) changeHours(d.dropHours);
-      else if (d.example !== undefined) fillExample();
       else if (d.download !== undefined) downloadLab();
       else if (d.clear !== undefined) {
         if (
@@ -2018,12 +1882,6 @@
         }
       } else if (d.v2) {
         switch (d.v2) {
-          case 'workshop':
-            routeTo({ tab: 'study', workshop: true });
-            break;
-          case 'copy-case':
-            copyCase();
-            break;
           case 'retry':
             delete state.drafts['quiz:' + route.unit];
             renderUnit();

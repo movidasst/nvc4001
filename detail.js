@@ -10,7 +10,6 @@ window.NVC_DETAIL = {
       requirement:
         'El proyecto busca entornos seguros y saludables y prevenir accidentes y enfermedades ocupacionales. La planificación (9.1.2.4), la operación (11.1.2.2) y la auditoría (12.2.2.4) incluyen el cumplimiento del marco aplicable.',
       steps: ['Definir finalidad', 'vincularla con operaciones', 'revisar resultados.'],
-      example: 'Horizonte integra seguridad en producción, mantenimiento y compras.',
       evidence: 'Objetivos y procesos conectados.',
       question: '¿Qué demuestra mejor que el sistema cumple su propósito?',
       options: [
@@ -25,6 +24,9 @@ window.NVC_DETAIL = {
         'Faltan los medios para ejecutar los compromisos.',
       ],
       numbers: ['1'],
+      analysis: '¿Cómo se relaciona el propósito del SGSST con la prevención de daños?',
+      guide:
+        'Identifica el resultado que persigue el proyecto y explica qué información permitiría evaluar si se alcanza.',
     },
     {
       ref: '2',
@@ -35,9 +37,8 @@ window.NVC_DETAIL = {
       requirement:
         'Aplica a organizaciones de cualquier tamaño o actividad; los límites del sistema se documentan según 5.3. El alcance general del proyecto no modifica el ámbito de aplicación de cada ley.',
       steps: ['Identificar actividades', 'reconocer aplicabilidad', 'definir límites en 5.3.'],
-      example: 'Un taller y una clínica pueden usar el mismo proyecto con controles distintos.',
       evidence: 'Caracterización y alcance.',
-      question: '¿Qué cambia entre el taller y la clínica?',
+      question: '¿Qué varía al aplicar el sistema en organizaciones con actividades diferentes?',
       options: [
         'Los procesos y riesgos que se gestionan',
         'La aplicabilidad general del proyecto',
@@ -50,6 +51,9 @@ window.NVC_DETAIL = {
         'Los procedimientos deben responder a la realidad de cada proceso.',
       ],
       numbers: ['2'],
+      analysis: '¿Qué diferencia hay entre el alcance del proyecto y el alcance de un SGSST?',
+      guide:
+        'Contrasta el capítulo 2 con el numeral 5.3. Distingue a quién se dirige el proyecto y qué límites debe definir cada organización.',
     },
     {
       ref: '3',
@@ -64,7 +68,6 @@ window.NVC_DETAIL = {
         'verificar versión y aplicabilidad',
         'registrar obligación y responsable.',
       ],
-      example: 'Horizonte vincula el PSST y SSST con la planificación del sistema.',
       evidence: 'Matriz legal con evidencia de evaluación.',
       question: '¿Cómo tratar una referencia legal citada?',
       options: [
@@ -79,6 +82,9 @@ window.NVC_DETAIL = {
         'Citar una fuente y establecer una obligación jurídica son actos distintos.',
       ],
       numbers: ['3'],
+      analysis: '¿Cómo se determina qué referencias son aplicables?',
+      guide:
+        'Clasifica las fuentes por su naturaleza. Comprueba la versión, la vigencia y el ámbito de aplicación antes de atribuir una obligación.',
     },
     {
       ref: '4.1–4.8',
@@ -90,17 +96,23 @@ window.NVC_DETAIL = {
       requirement:
         'El proyecto define entorno y evaluación; remite a ISO 45001 para 4.3–4.8. En 4.3 se remite a ISO 45001:2018, numeral 3.35. El término «incidente» abarca sucesos laborales que causan o podrían causar lesiones o deterioro de la salud.',
       steps: ['Identificar fuente', 'describir exposición, evento y daño', 'valorar escenario.'],
-      example: 'El ruido de una esmeriladora puede dañar la audición durante desbaste.',
       evidence: 'Registro de peligro, exposición y consecuencia.',
-      question: 'En una tarea con exposición al ruido de una herramienta, ¿cuál es el peligro?',
-      options: ['El ruido generado por la herramienta', 'La hipoacusia', 'El número de operarios'],
+      question: '¿Qué se identifica como peligro?',
+      options: [
+        'Una fuente con potencial de causar daño',
+        'La lesión o el deterioro de la salud',
+        'La cantidad de personas expuestas',
+      ],
       answer: 0,
       why: [
-        'El ruido tiene capacidad de causar daño.',
-        'La hipoacusia es una posible consecuencia de la exposición.',
+        'El peligro se reconoce por su capacidad de causar daño.',
+        'La lesión o el deterioro de la salud son posibles consecuencias.',
         'La cantidad de personas describe el alcance de la exposición.',
       ],
       numbers: ['4.1', '4.2', '4.3', '4.4', '4.5', '4.6', '4.7', '4.8'],
+      analysis: '¿Qué relación existe entre peligro, exposición, riesgo y daño?',
+      guide:
+        'Identifica qué términos define el proyecto y cuáles remite a otra fuente. Explica qué se identifica y qué se evalúa.',
     },
     {
       ref: '4.9–4.10',
@@ -111,7 +123,6 @@ window.NVC_DETAIL = {
         'SSST es una estructura organizacional de promoción, prevención y vigilancia; SST es el campo de actuación.',
       requirement: '4.9 contempla SSST propio o mancomunado; 4.10 remite a ISO 45001.',
       steps: ['Identificar estructura, funciones y recursos', 'relacionar SSST con dirección y CSSL.'],
-      example: 'Horizonte solicita al servicio apoyo técnico y mantiene responsabilidades de dirección.',
       evidence: 'Organización, designaciones y registros.',
       question: '¿Qué representa el SSST?',
       options: [
@@ -126,6 +137,9 @@ window.NVC_DETAIL = {
         'El equipo de protección es una medida de control. El servicio tiene funciones más amplias.',
       ],
       numbers: ['4.9', '4.10'],
+      analysis: '¿En qué se distinguen SST, SSST y SGSST?',
+      guide:
+        'Describe la finalidad de cada concepto y delimita las funciones del servicio dentro del sistema de gestión.',
     },
     {
       ref: '5.1',
@@ -141,8 +155,6 @@ window.NVC_DETAIL = {
         'definir respuesta',
         'revisar ante cambios.',
       ],
-      example:
-        'Escasez de repuestos dificulta mantener guardas; se prioriza suministro y mantenimiento.',
       evidence: 'Análisis con efecto y acciones.',
       question: '¿Qué hace útil el análisis de contexto?',
       options: [
@@ -157,6 +169,9 @@ window.NVC_DETAIL = {
         'Los ingresos por sí solos dejan fuera factores sociales, técnicos y legales.',
       ],
       numbers: ['5.1'],
+      analysis: '¿Cómo influye el contexto en las decisiones de prevención?',
+      guide:
+        'Distingue los factores internos de los externos y analiza cómo pueden afectar los objetivos del sistema.',
     },
     {
       ref: '5.2',
@@ -167,7 +182,6 @@ window.NVC_DETAIL = {
       requirement:
         'Determinar necesidades de trabajadores, otras partes, requisitos legales y otros requisitos.',
       steps: ['Identificar partes', 'consultar', 'distinguir necesidades y obligaciones', 'revisar.'],
-      example: 'Operadores necesitan mantenimiento seguro; contratistas coordinación previa.',
       evidence: 'Registro de necesidades y requisitos.',
       question: '¿Qué se debe distinguir?',
       options: [
@@ -182,6 +196,9 @@ window.NVC_DETAIL = {
         'Una preferencia requiere evaluar su origen y aplicabilidad.',
       ],
       numbers: ['5.2', '5.2.1', '5.2.2', '5.2.3', '5.2.4'],
+      analysis: '¿Cuándo una necesidad de una parte interesada da lugar a un requisito?',
+      guide:
+        'Distingue las expectativas, las obligaciones legales y los compromisos asumidos. Señala qué fuente respalda cada categoría.',
     },
     {
       ref: '5.3–5.4',
@@ -197,7 +214,6 @@ window.NVC_DETAIL = {
         'documentar',
         'verificar inclusión de actividades.',
       ],
-      example: 'Taller, almacén y despacho se incluyen con interfaces de contratistas.',
       evidence: 'Alcance aprobado y mapa de procesos.',
       question: '¿Qué evita un alcance ambiguo?',
       options: [
@@ -212,6 +228,9 @@ window.NVC_DETAIL = {
         'La dificultad de una actividad no justifica excluir sus riesgos.',
       ],
       numbers: ['5.3', '5.3.1', '5.3.2', '5.4'],
+      analysis: '¿Qué determina los límites del sistema y la relación entre sus procesos?',
+      guide:
+        'Relaciona el contexto y las necesidades con las actividades comprendidas en el alcance. Identifica cómo se coordinan los procesos.',
     },
     {
       ref: '6.1–6.2',
@@ -222,7 +241,6 @@ window.NVC_DETAIL = {
       requirement:
         'Designar representantes; comunicar roles; involucrar niveles; asumir prevención; asignar liderazgo SSST.',
       steps: ['Definir autoridad', 'asignar recursos', 'comunicar', 'exigir rendición de cuentas.'],
-      example: 'Gerencia aprueba control de ingeniería y producción ejecuta.',
       evidence: 'Designaciones, presupuesto y decisiones.',
       question: '¿Quién debe asegurar autoridad y recursos al SSST?',
       options: ['Alta dirección', 'Un proveedor', 'Solo el operador'],
@@ -233,6 +251,9 @@ window.NVC_DETAIL = {
         'La persona operadora participa en prevención sin controlar el presupuesto del servicio.',
       ],
       numbers: ['6.1', '6.1.1', '6.1.2', '6.2', '6.2.1', '6.2.2', '6.2.3', '6.2.4', '6.2.5', '6.2.6'],
+      analysis: '¿Cómo se distribuyen las responsabilidades entre el empleador y la alta dirección?',
+      guide:
+        'Distingue la asignación de funciones de la responsabilidad por las decisiones. Revisa quién garantiza la autoridad y los recursos del servicio.',
     },
     {
       ref: '6.3',
@@ -243,7 +264,6 @@ window.NVC_DETAIL = {
       requirement:
         'Participación activa con SSST, cooperación de trabajadores y comunicación de acuerdos.',
       steps: ['Revisar problemas', 'registrar acuerdos', 'asignar seguimiento', 'comunicar.'],
-      example: 'CSSL analiza reportes de guardas y transmite acuerdos.',
       evidence: 'Actas y seguimiento de acuerdos.',
       question: '¿Qué demuestra cooperación eficaz?',
       options: ['Acuerdos comunicados y acciones verificadas', 'Actas sin seguimiento', 'Solo firmas'],
@@ -254,6 +274,9 @@ window.NVC_DETAIL = {
         'La firma por sí sola no acredita cooperación ni seguimiento.',
       ],
       numbers: ['6.3', '6.3.1', '6.3.2', '6.3.3'],
+      analysis: '¿Cómo se comprueba que el CSSL participa en las decisiones preventivas?',
+      guide:
+        'Sigue el recorrido de las propuestas y los acuerdos desde su discusión hasta su comunicación, ejecución y seguimiento.',
     },
     {
       ref: '6.4',
@@ -270,7 +293,6 @@ window.NVC_DETAIL = {
         'solicitar recursos',
         'verificar integración.',
       ],
-      example: 'SSST coordina evaluación de exposición y presenta necesidades a gerencia.',
       evidence: 'Roles, reportes, consultas, propuestas y decisiones.',
       question: '¿Qué debe hacer el líder si faltan recursos?',
       options: [
@@ -304,6 +326,9 @@ window.NVC_DETAIL = {
         '6.4.16',
         '6.4.17',
       ],
+      analysis: '¿Qué condiciones necesita el SSST para sostener su criterio técnico?',
+      guide:
+        'Relaciona su autoridad, sus recursos y el acceso a la dirección con la independencia de sus recomendaciones.',
     },
     {
       ref: '7.1–7.5',
@@ -319,7 +344,6 @@ window.NVC_DETAIL = {
         'responder',
         'comprobar implementación.',
       ],
-      example: 'Operador explica que la guarda interfiere en limpieza; equipo revisa diseño.',
       evidence: 'Propuestas, respuestas y controles acordados.',
       question: '¿Qué diferencia consulta de simple difusión?',
       options: [
@@ -334,6 +358,9 @@ window.NVC_DETAIL = {
         'La asistencia no permite saber si se escucharon las propuestas.',
       ],
       numbers: ['7.1', '7.2', '7.3', '7.4', '7.5'],
+      analysis: '¿Qué distingue informar, consultar y dar participación a los trabajadores?',
+      guide:
+        'Identifica en qué momento intervienen los trabajadores, cómo influyen sus aportes en la decisión y cómo reciben respuesta.',
     },
     {
       ref: '8.1–8.2',
@@ -344,7 +371,6 @@ window.NVC_DETAIL = {
       requirement:
         'La alta dirección consulta a los trabajadores y a sus representantes. La política debe ser específica, fechada y accesible. El 8.2.1.2 pide las firmas de la alta dirección y de los representantes de los trabajadores. El SSST y el CSSL revisan la política anualmente.',
       steps: ['Consultar', 'redactar', 'comprobar firmas', 'difundir', 'revisar.'],
-      example: 'Horizonte redacta compromisos de control de ruido y resguardos.',
       evidence: 'Política y evidencia de consulta, difusión y revisión.',
       question: '¿Qué requiere el 8.2.1.2?',
       options: [
@@ -359,6 +385,9 @@ window.NVC_DETAIL = {
         'La fecha de impresión no acredita el endoso de las partes.',
       ],
       numbers: ['8.1', '8.2', '8.2.1', '8.2.1.2', '8.2.1.3', '8.2.1.4', '8.2.1.5'],
+      analysis: '¿Quiénes intervienen en la elaboración y aprobación de la política?',
+      guide:
+        'Contrasta el numeral 8.2.1.2, el anexo A y la referencia venezolana. Distingue la consulta, las firmas y la revisión de la política.',
     },
     {
       ref: '8.3–8.4',
@@ -369,7 +398,6 @@ window.NVC_DETAIL = {
       requirement:
         'El numeral 8.3.2.6 prevé proteger a los trabajadores y a sus representantes frente a sanciones por actuar justificadamente, en especial si, por motivos razonables, se niegan a continuar una tarea ante un riesgo grave e inminente para su vida o su salud. El apartado 8.3 también abarca la adaptación del trabajo, la formación y la cooperación. El 8.4 establece siete compromisos.',
       steps: ['Relacionar áreas con riesgos', 'comprobar compromisos', 'traducir a objetivos.'],
-      example: 'Política prevé recursos, participación y control en origen.',
       evidence: 'Matriz de compromisos y objetivos.',
       question: '¿Cuál es un compromiso mínimo?',
       options: [
@@ -403,6 +431,9 @@ window.NVC_DETAIL = {
         '8.4.6',
         '8.4.7',
       ],
+      analysis: '¿Cómo se relacionan las áreas de la política con los compromisos del numeral 8.4?',
+      guide:
+        'Vincula cada compromiso con una decisión de gestión e identifica cómo verificarías su cumplimiento.',
     },
     {
       ref: '9.1–9.2',
@@ -413,7 +444,6 @@ window.NVC_DETAIL = {
       requirement:
         'Considerar contexto, partes, alcance, riesgos y oportunidades. SSST con participación evalúa requisitos, peligros, riesgos, controles y vigilancia de salud. El 9.1.2.4 incluye el cumplimiento del marco legal y técnico vigente.',
       steps: ['Reunir datos', 'consultar', 'identificar brechas', 'priorizar', 'documentar línea base.'],
-      example: 'Horizonte descubre falta de medición de ruido y guarda deteriorada.',
       evidence: 'Diagnóstico, información de salud agregada, evidencias y prioridades.',
       question: '¿Qué falta en un diagnóstico que solo revisa documentos?',
       options: [
@@ -447,6 +477,9 @@ window.NVC_DETAIL = {
         '9.2.4.2',
         '9.2.4.3',
       ],
+      analysis: '¿Qué información permite establecer la situación inicial del sistema?',
+      guide:
+        'Compara el contenido del diagnóstico con el anexo B. Revisa cómo se integran los riesgos, la participación, los controles y la vigilancia de la salud.',
     },
     {
       ref: '9.3–9.4',
@@ -465,19 +498,18 @@ window.NVC_DETAIL = {
         'actividad',
         'responsable y plazo.',
       ],
-      example: 'Verificar todos los resguardos programados y actuar ante deficiencias.',
       evidence: 'Plan, indicadores y registros de verificación.',
-      question: '¿Cuál es una meta medible?',
+      question: '¿Qué permite verificar el cumplimiento de una meta?',
       options: [
-        'Verificar 100% de los resguardos programados al cierre del trimestre',
-        'Mejorar mucho la seguridad',
-        'Comprar materiales sin criterio',
+        'Un resultado medible, un indicador y un plazo',
+        'Una declaración general de intención',
+        'Una relación de actividades previstas',
       ],
       answer: 0,
       why: [
-        'La proporción, el conjunto de resguardos y la fecha permiten comprobar la meta.',
-        'Falta un resultado cuantificable y un plazo.',
-        'La compra es una actividad sin un criterio de resultado.',
+        'El indicador permite comparar el resultado y la meta al cumplirse el plazo.',
+        'Una intención general deja sin definir el resultado esperado y el plazo.',
+        'La lista de actividades describe los medios y deja pendiente la medida del resultado.',
       ],
       numbers: [
         '9.3',
@@ -502,6 +534,9 @@ window.NVC_DETAIL = {
         '9.4.2.5',
         '9.4.2.6',
       ],
+      analysis: '¿Cómo se convierte una prioridad del diagnóstico en un objetivo verificable?',
+      guide:
+        'Distingue el objetivo, la meta y el indicador. Examina si el plan permite identificar responsables, recursos, plazos y resultados.',
     },
     {
       ref: '9.5.1–9.5.2',
@@ -519,7 +554,6 @@ window.NVC_DETAIL = {
         'valorar',
         'medir cuando proceda.',
       ],
-      example: 'Se estudia ruido con medición competente y se registran resultados.',
       evidence: 'Evaluaciones, metodología, informes de medición y trazabilidad.',
       question: '¿Es obligatorio aplicar exclusivamente el anexo C?',
       options: [
@@ -534,6 +568,9 @@ window.NVC_DETAIL = {
         'La organización debe definir un método adecuado y sistemático.',
       ],
       numbers: ['9.5', '9.5.1', '9.5.2', '9.5.2.1', '9.5.2.2', '9.5.2.3', '9.5.2.4', '9.5.2.5'],
+      analysis: '¿Qué debe justificarse al elegir un método de evaluación de riesgos?',
+      guide:
+        'Distingue la identificación de peligros de la valoración del riesgo. Contrasta el numeral 9.5.2.3 con el alcance informativo del anexo C.',
     },
     {
       ref: '9.5.3',
@@ -550,12 +587,11 @@ window.NVC_DETAIL = {
         'verificar',
         'consultar cambio.',
       ],
-      example: 'Se cambia una herramienta por una menos ruidosa y se verifica exposición.',
       evidence: 'Controles, criterios, registros de consulta y verificación.',
       question: '¿Qué criterio debe guiar la selección?',
       options: [
         'Jerarquía y eficacia real, no solo costo inicial',
-        'EPP en todos los casos como primera medida',
+        'EPP como primera medida para cualquier peligro',
         'Reducir el índice por escribir una acción',
       ],
       answer: 0,
@@ -565,6 +601,9 @@ window.NVC_DETAIL = {
         'Registrar una intención no modifica la exposición ni demuestra eficacia.',
       ],
       numbers: ['9.5.3', '9.5.3.1', '9.5.3.2', '9.5.3.3', '9.5.3.4', '9.5.3.5'],
+      analysis: '¿Qué sustenta la elección de un control y su revisión ante un cambio?',
+      guide:
+        'Analiza la prioridad de cada nivel de control, el riesgo que permanece y la evidencia necesaria para comprobar su eficacia.',
     },
     {
       ref: '9.5.4–9.5.5',
@@ -580,7 +619,6 @@ window.NVC_DETAIL = {
         'especificar requisitos de adquisición',
         'verificar antes de uso.',
       ],
-      example: 'Compra de prensa incluye requisitos de guarda y coordinación de respuesta.',
       evidence: 'Plan de emergencia, especificaciones y autorizaciones.',
       question: '¿Cuándo verificar requisitos de compra?',
       options: [
@@ -607,6 +645,9 @@ window.NVC_DETAIL = {
         '9.5.5.3',
         '9.5.5.4',
       ],
+      analysis: '¿Qué decisiones sobre emergencias y suministros deben anticiparse en la planificación?',
+      guide:
+        'Compara estos numerales con 11.4 y 11.6. Distingue los criterios que se establecen al planificar de las comprobaciones durante la operación.',
     },
     {
       ref: '10.1',
@@ -617,7 +658,6 @@ window.NVC_DETAIL = {
       requirement:
         'Determinar y proporcionar al SSST recursos necesarios para establecer, implementar, mantener y mejorar.',
       steps: ['Vincular necesidades al diagnóstico', 'estimar', 'solicitar', 'asignar', 'revisar.'],
-      example: 'Presupuesto de mediciones y controles de ingeniería.',
       evidence: 'Presupuesto, aprobación y ejecución.',
       question: '¿Qué vincula recursos y prevención?',
       options: [
@@ -632,6 +672,9 @@ window.NVC_DETAIL = {
         'La difusión no cubre el personal, los equipos y los demás recursos necesarios.',
       ],
       numbers: ['10.1'],
+      analysis: '¿Cómo se justifica la asignación de recursos al SGSST?',
+      guide:
+        'Relaciona las necesidades del diagnóstico con los objetivos y el plan. Distingue los recursos aprobados de los que están disponibles para ejecutar las medidas.',
     },
     {
       ref: '10.2',
@@ -648,7 +691,6 @@ window.NVC_DETAIL = {
         'evaluar aprendizaje',
         'verificar aplicación.',
       ],
-      example: 'Operarios demuestran procedimiento seguro bajo supervisión competente.',
       evidence: 'Plan, evaluaciones y evidencia de competencia.',
       question: '¿Qué distingue asistencia de aprendizaje?',
       options: [
@@ -677,6 +719,9 @@ window.NVC_DETAIL = {
         '10.2.3.8',
         '10.2.3.9',
       ],
+      analysis: '¿Qué permite valorar la competencia de una persona para su trabajo?',
+      guide:
+        'Separa el registro de horas de formación, la evaluación del aprendizaje y la comprobación del desempeño en el puesto.',
     },
     {
       ref: '10.3',
@@ -687,7 +732,6 @@ window.NVC_DETAIL = {
       requirement:
         'Recibir, documentar, responder; comunicar requisitos; considerar diversidad, sugerencias y lenguaje preventivo.',
       steps: ['Definir qué, quién, cuándo y canal', 'verificar comprensión', 'registrar respuesta.'],
-      example: 'Se adapta instrucción visual para personal con distintos niveles de alfabetización.',
       evidence: 'Matriz de comunicación y registros.',
       question: '¿Cómo comprobar comunicación efectiva?',
       options: [
@@ -713,6 +757,9 @@ window.NVC_DETAIL = {
         '10.3.8',
         '10.3.9',
       ],
+      analysis: '¿Cómo se verifica que la comunicación en SST es eficaz?',
+      guide:
+        'Identifica el propósito, los destinatarios y el medio. Explica cómo comprobar la comprensión y dar respuesta a los aportes.',
     },
     {
       ref: '10.4',
@@ -728,7 +775,6 @@ window.NVC_DETAIL = {
         'definir acceso y conservación',
         'verificar disponibilidad.',
       ],
-      example: 'Horizonte controla procedimientos y protege datos de vigilancia de salud.',
       evidence: 'Listado, versiones, retención y accesos.',
       question: '¿Qué exige 10.4.8?',
       options: [
@@ -763,6 +809,9 @@ window.NVC_DETAIL = {
         '10.4.7',
         '10.4.8',
       ],
+      analysis: '¿Cómo se concilian el acceso a la información y la confidencialidad?',
+      guide:
+        'Revisa el numeral 10.4.8. Distingue el acceso a los registros propios de la consulta por terceros y analiza cómo se controla la información vigente.',
     },
     {
       ref: '11.1',
@@ -773,7 +822,6 @@ window.NVC_DETAIL = {
       requirement:
         'Ejecutar lo planificado según evaluaciones, legislación, política, seguimiento y mejora. El 11.1.2.2 incluye el cumplimiento de la legislación nacional.',
       steps: ['Asignar responsables', 'ejecutar', 'medir', 'corregir desviaciones.'],
-      example: 'Mantenimiento ejecuta controles previstos y documenta verificación.',
       evidence: 'Registros de ejecución y seguimiento.',
       question: '¿Qué demuestra ejecución?',
       options: [
@@ -788,6 +836,9 @@ window.NVC_DETAIL = {
         'Faltan actividades realizadas y resultados verificables.',
       ],
       numbers: ['11.1', '11.1.1', '11.1.2', '11.1.2.1', '11.1.2.2', '11.1.2.3', '11.1.2.4', '11.1.2.5'],
+      analysis: '¿Cómo se comprueba que lo planificado se ha ejecutado?',
+      guide:
+        'Relaciona las acciones previstas en 9.4 con los registros de ejecución. Distingue las desviaciones del plan de los resultados obtenidos.',
     },
     {
       ref: '11.2',
@@ -805,7 +856,6 @@ window.NVC_DETAIL = {
         'verificar eficacia',
         'reevaluar.',
       ],
-      example: 'Guardas e interbloqueos se verifican antes de uso según procedimiento competente.',
       evidence: 'Controles implementados, inspecciones e informes.',
       question: '¿Qué confirma que un control es eficaz?',
       options: [
@@ -834,6 +884,9 @@ window.NVC_DETAIL = {
         '11.2.3.4',
         '11.2.3.5',
       ],
+      analysis: '¿Cómo se distingue la aplicación de un control de su eficacia?',
+      guide:
+        'Identifica qué evidencia confirma su aplicación y qué criterio permite valorar el efecto sobre la exposición o el riesgo.',
     },
     {
       ref: '11.3',
@@ -850,7 +903,6 @@ window.NVC_DETAIL = {
         'definir recursos y controles',
         'verificar antes y después.',
       ],
-      example: 'Nueva prensa modifica flujo de materiales y acceso de mantenimiento.',
       evidence: 'Evaluación, autorización según sistema y verificación.',
       question: '¿Qué debe evaluarse además del equipo nuevo?',
       options: [
@@ -877,6 +929,9 @@ window.NVC_DETAIL = {
         '11.3.2.7',
         '11.3.2.8',
       ],
+      analysis: '¿Qué debe evaluarse antes y después de introducir un cambio?',
+      guide:
+        'Revisa los efectos en personas, procesos y medidas de prevención. Explica cómo se verifican los riesgos nuevos o modificados.',
     },
     {
       ref: '11.4',
@@ -893,7 +948,6 @@ window.NVC_DETAIL = {
         'autorizar',
         'comprobar recepción.',
       ],
-      example: 'Compra de solvente incluye evaluación de alternativas y documentación técnica.',
       evidence: 'Especificaciones, evaluación y autorización.',
       question: '¿Qué evita una compra insegura?',
       options: [
@@ -908,6 +962,9 @@ window.NVC_DETAIL = {
         'El precio no determina la adecuación preventiva.',
       ],
       numbers: ['11.4', '11.4.1', '11.4.2', '11.4.2.1', '11.4.2.2', '11.4.2.3'],
+      analysis: '¿Cómo se incorporan los criterios de SST a las compras?',
+      guide:
+        'Relaciona la definición de requisitos, la selección del proveedor y la verificación de conformidad antes del uso.',
     },
     {
       ref: '11.5',
@@ -925,7 +982,6 @@ window.NVC_DETAIL = {
         'supervisar',
         'revisar incidentes y desempeño.',
       ],
-      example: 'Contratista de mantenimiento coordina interferencias y controles con producción.',
       evidence: 'Selección, inducción, coordinación e inspecciones.',
       question: '¿Puede la empresa desentenderse al contratar?',
       options: [
@@ -953,6 +1009,9 @@ window.NVC_DETAIL = {
         '11.5.5.5',
         '11.5.5.6',
       ],
+      analysis: '¿Qué responsabilidades se mantienen al contratar servicios externos?',
+      guide:
+        'Distingue las obligaciones de cada parte y señala cómo se coordinan las medidas, el intercambio de información y el seguimiento.',
     },
     {
       ref: '11.6',
@@ -970,7 +1029,6 @@ window.NVC_DETAIL = {
         'evaluar',
         'mejorar.',
       ],
-      example: 'Simulacro de evacuación detecta una ruta obstruida y se corrige.',
       evidence: 'Plan, registros, tiempos y acciones de mejora.',
       question: '¿Qué procede después del simulacro?',
       options: [
@@ -999,6 +1057,9 @@ window.NVC_DETAIL = {
         '11.6.5',
         '11.6.6',
       ],
+      analysis: '¿Qué permite evaluar la capacidad de respuesta ante emergencias?',
+      guide:
+        'Relaciona las amenazas identificadas con los recursos, las funciones asignadas y la evaluación de los simulacros. Explica cómo se incorporan las mejoras.',
     },
     {
       ref: '12.1',
@@ -1009,7 +1070,6 @@ window.NVC_DETAIL = {
       requirement:
         'Indicadores adecuados a tamaño, actividad y objetivos; supervisión periódica participativa; analizar resultados, riesgos y oportunidades.',
       steps: ['Definir indicador, fórmula, fuente, frecuencia, meta', 'interpretar y actuar.'],
-      example: 'Controles verificados / controles planificados se compara con meta.',
       evidence: 'Fichas, datos, tendencias y decisiones.',
       question: '¿Qué indicador mide cumplimiento de plan?',
       options: [
@@ -1039,6 +1099,9 @@ window.NVC_DETAIL = {
         '12.1.5',
         '12.1.6',
       ],
+      analysis: '¿Qué diferencia hay entre medir el cumplimiento de un plan y evaluar su eficacia?',
+      guide:
+        'Examina qué mide cada indicador, de dónde provienen los datos y qué conclusiones permiten sostener sobre los resultados preventivos.',
     },
     {
       ref: '12.2–12.3',
@@ -1055,7 +1118,6 @@ window.NVC_DETAIL = {
         'informar',
         'seguir hallazgos.',
       ],
-      example: 'Auditor revisa trazabilidad desde riesgo hasta control y verificación.',
       evidence: 'Programa, plan, hallazgos y seguimiento.',
       question: '¿Qué debe sustentarse en auditoría?',
       options: [
@@ -1103,6 +1165,9 @@ window.NVC_DETAIL = {
         '12.3.2.8',
         '12.3.2.9',
       ],
+      analysis: '¿Qué relación existe entre el programa de auditoría y la validez de sus hallazgos?',
+      guide:
+        'Distingue alcance, criterios y evidencias. Explica cómo influyen la cobertura del programa y la imparcialidad de quienes auditan.',
     },
     {
       ref: '12.4',
@@ -1119,7 +1184,6 @@ window.NVC_DETAIL = {
         'asignar responsables',
         'comunicar.',
       ],
-      example: 'Dirección prioriza aislamiento acústico con base en mediciones.',
       evidence: 'Acta con decisiones, responsables, plazos y seguimiento.',
       question: '¿Cuál es una salida útil?',
       options: [
@@ -1150,6 +1214,9 @@ window.NVC_DETAIL = {
         '12.4.4',
         '12.4.5',
       ],
+      analysis: '¿Qué decisiones deberían resultar de la revisión por la dirección?',
+      guide:
+        'Diferencia la información que se analiza de las decisiones tomadas. Identifica cómo se asignan recursos y se da seguimiento a los acuerdos.',
     },
     {
       ref: '13.1',
@@ -1160,7 +1227,6 @@ window.NVC_DETAIL = {
       requirement:
         'Considerar política, riesgos, indicadores, investigaciones, auditorías, revisión, quejas, cambios legales y vigilancia; revisar controles ineficaces y comunicar mejoras.',
       steps: ['Detectar oportunidad', 'analizar', 'aplicar', 'verificar', 'comunicar y documentar.'],
-      example: 'Se rediseña acceso de limpieza para evitar retiro de guarda.',
       evidence: 'Comparación de resultados y registros de mejora.',
       question: '¿Qué diferencia mejora de una acción aislada?',
       options: [
@@ -1200,6 +1266,9 @@ window.NVC_DETAIL = {
         '13.1.5.4',
         '13.1.5.5',
       ],
+      analysis: '¿Qué demuestra que el sistema mejora de forma continua?',
+      guide:
+        'Relaciona los resultados del seguimiento con las decisiones adoptadas y explica cómo se verifica que la mejora se mantiene.',
     },
     {
       ref: '13.2',
@@ -1217,19 +1286,18 @@ window.NVC_DETAIL = {
         'actuar',
         'verificar.',
       ],
-      example: 'Guarda ausente: restringir exposición, investigar por qué se retira y rediseñar acceso.',
       evidence: 'Hallazgo, causa, acción, verificación y evidencia.',
-      question: '¿Qué sería acción correctiva?',
+      question: '¿Cuál es la finalidad de la acción correctiva?',
       options: [
-        'Rediseñar el acceso que origina retiro recurrente de guarda',
-        'Solo recolocar la guarda',
-        'Cerrar hallazgo sin evidencia',
+        'Actuar sobre la causa para evitar la repetición',
+        'Corregir únicamente la condición observada',
+        'Registrar el cierre administrativo',
       ],
       answer: 0,
       why: [
-        'El rediseño aborda el motivo del retiro repetido de la guarda.',
-        'Recolocar la guarda corrige la condición inmediata y deja pendiente la causa.',
-        'El cierre administrativo no permite comprobar que se abordó la causa.',
+        'La acción correctiva se dirige a la causa de la no conformidad.',
+        'Atender la condición inmediata es una corrección. La causa puede persistir.',
+        'Registrar el cierre por sí solo deja sin comprobar la eficacia de la acción.',
       ],
       numbers: [
         '13.2',
@@ -1248,6 +1316,9 @@ window.NVC_DETAIL = {
         '13.2.6.2',
         '13.2.6.3',
       ],
+      analysis: '¿Qué diferencia una corrección de una acción correctiva?',
+      guide:
+        'Separa la atención inmediata del incumplimiento, el análisis de sus causas y la verificación de que la acción evita su repetición.',
     },
     {
       ref: '13.3',
@@ -1265,7 +1336,6 @@ window.NVC_DETAIL = {
         'verificar eficacia',
         'actualizar sistema.',
       ],
-      example: 'Incidente sin lesión por pieza desplazada motiva revisión del método y fijación.',
       evidence: 'Investigación, medidas, riesgo actualizado y resultados.',
       question: '¿Qué hacer antes de implementar una acción que modifica equipo?',
       options: [
@@ -1295,6 +1365,9 @@ window.NVC_DETAIL = {
         '13.3.2.10',
         '13.3.2.11',
       ],
+      analysis: '¿Cómo se incorporan al SGSST los resultados de una investigación de incidentes?',
+      guide:
+        'Relaciona las causas identificadas con la revisión de riesgos y controles. Determina cómo se comprueba la eficacia de las medidas adoptadas.',
     },
   ],
   observations: [
@@ -1315,14 +1388,14 @@ window.NVC_DETAIL = {
     [
       'Apartado C.3, tabla C.2',
       'Consecuencias',
-      'El apartado C.2 trata la probabilidad. La tabla C.2, en el apartado C.3, incluye la sordera entre los ejemplos de daño reversible. La pérdida auditiva por ruido puede ser permanente. Revisa el daño previsible sin generalizar la reversibilidad.',
+      'El apartado C.2 trata la probabilidad. La tabla C.2, en el apartado C.3, incluye la sordera entre los daños que presenta como reversibles. La pérdida auditiva por ruido puede ser permanente. Revisa el daño previsible sin generalizar la reversibilidad.',
       'https://www.cdc.gov/niosh/noise/about/',
       'Consultar NIOSH',
     ],
     [
       'Anexo A / 8.2.1.2',
       'Firmas',
-      'El ejemplo tiene una línea de firma. El numeral pide las de la alta dirección y los representantes de los trabajadores. Compara con la consulta al CSSL y el endoso del patrono y de los delegados de prevención de la NT-04-2023, arts. 15 y 16.',
+      'El modelo del anexo A tiene una línea de firma. El numeral pide las de la alta dirección y los representantes de los trabajadores. Compara con la consulta al CSSL y el endoso del patrono y de los delegados de prevención de la NT-04-2023, arts. 15 y 16.',
       '/#annex/A',
       'Comparar la política',
     ],

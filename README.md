@@ -1,4 +1,4 @@
-# Guía de estudio NVC COVENIN 4001:2026
+# Guía de estudio y análisis NVC COVENIN 4001:2026
 
 [Guía interactiva de La Movida de SST+](https://nvc4001.movidasst.com/). Sitio estático con 35 unidades, 13 capítulos, cinco anexos informativos y 13 herramientas de aprendizaje. Se estudia la primera revisión del proyecto de 33 páginas. El plazo del 24 de diciembre de 2026 es el que anunciaba la guía. Comprueba el estado en [SENCAMER](https://www.sencamer.gob.ve/?page_id=2271).
 
@@ -25,6 +25,12 @@ Con Python 3 y Playwright para Python instalado, ejecuta `python -m playwright i
 python _tools/regression.py
 ```
 
+### Revisión del 26 de diciembre de 2026
+
+La quinta etapa de cada unidad presenta una pregunta de análisis y una orientación de lectura. Se eliminó la actividad de la empresa ficticia, el mensaje para compartirla y la carga de datos de demostración. Las 13 herramientas conservan los borradores locales. Los enlaces de estudio retirados conducen al índice.
+
+En Chromium 137 se comprobó la etapa Análisis en las 35 unidades y sus fichas públicas, la reanudación con notas anteriores y la apertura de los formularios sin datos de demostración. La prueba de regresión volvió a recorrer las 245 etapas y las 70 preguntas, las descargas y los cálculos. Se revisaron 57 vistas a 320 píxeles con axe-core, sin infracciones detectadas por las reglas ejecutadas ni desbordamientos horizontales.
+
 ### Revisión del 25 de diciembre de 2026
 
 | Prioridad | Hallazgo anterior | Comprobación posterior en Chromium 137 |
@@ -34,7 +40,7 @@ python _tools/regression.py
 | Media | Faltaban términos y subnumerales en el buscador. | Se localizaron 369 referencias indexadas y se comprobaron términos equivalentes, filtros y el retorno a resultados. |
 | Media | La posición de las respuestas era predecible. | Se recorrieron 245 etapas, 70 preguntas y sus 210 alternativas. Se verificó el orden estable durante el intento y el avance tras recargar. |
 | Media | El CSV de IPERC repetía campos y mostraba códigos internos. | Se descargaron los 13 ejercicios. Se contrastaron 567 cálculos con la tabla C.4 y las nueve celdas de C.5. Se probaron cinco entradas de personas inválidas y los avisos para el intervalo tolerable e IP igual a 5. |
-| Media | El mapa agrupaba Apoyo y Operación sin abrir el segundo. | Se probaron los dos accesos directos, el orden de las seis notas, los enlaces del caso y el control trimestral individual. |
+| Media | El mapa agrupaba Apoyo y Operación sin abrir el segundo. | Se probaron los dos accesos directos, el orden de las seis notas, la navegación por numerales y el control trimestral individual. |
 
 La revisión automática adicional con axe-core 4.10.3 abarcó las 23 páginas y 34 vistas interactivas a 320 píxeles de ancho. No detectó infracciones en las reglas ejecutadas de WCAG A y AA hasta 2.2. Falta una evaluación manual completa con tecnologías de asistencia y dispositivos físicos. El cálculo comprueba la implementación de las tablas y no valida la metodología, el cumplimiento legal de una organización ni la seguridad de una tarea.
 

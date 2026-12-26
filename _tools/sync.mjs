@@ -24,7 +24,7 @@ const esc = (t) =>
 const urls = new Set();
 const perPage = {
   '/': [
-    'Guía del ' + R.status.title + ' | La Movida de SST+',
+    'Guía de estudio y análisis del ' + R.status.title + ' | La Movida de SST+',
     'Estudia el ' +
       R.status.title.toLowerCase().replace('covenin', 'COVENIN') +
       ', ' +
@@ -33,7 +33,7 @@ const perPage = {
   ],
   '/estudiar/': [
     '13 capítulos del ' + R.status.title,
-    'Estudia el SGSST en 35 unidades con casos, evidencias y un contraste con la legislación venezolana.',
+    'Estudia el SGSST en 35 unidades con preguntas de análisis, evidencias y referencias a la legislación venezolana.',
   ],
   '/practicas/': [
     '13 prácticas del ' + R.status.title,
@@ -41,7 +41,7 @@ const perPage = {
   ],
   '/anexos/': [
     'Anexos A–E del ' + R.status.title,
-    'Explora los cinco anexos informativos del proyecto. Incluyen ejemplos de política, diagnóstico, matriz IPERC, plan anual y manual del SGSST.',
+    'Explora los cinco anexos informativos del proyecto. Analiza la política, el diagnóstico, la matriz IPERC, el plan anual y el manual del SGSST.',
   ],
   '/observaciones/': [
     'Lectura crítica del ' + R.status.title,
@@ -51,6 +51,8 @@ const perPage = {
 const preview = 'https://nvc4001.movidasst.com/assets/nvc4001-estudio.jpg';
 assert.equal(pages.length, 23);
 assert.equal(units.length, 35);
+assert.equal(new Set(units.map((u) => u.analysis)).size, 35);
+for (const u of units) assert.ok(u.analysis?.endsWith('?') && u.guide?.trim(), u.ref);
 assert.equal(observations.length, 6);
 let changed = 0,
   published = 0;
@@ -71,7 +73,7 @@ for (const page of pages) {
       chapter +
       '. ' +
       l[4] +
-      ' Compara el proyecto con la legislación venezolana y resuelve el caso del taller.';
+      ' Analiza los numerales, las referencias venezolanas y las evidencias de implementación.';
   } else if (letter) {
     const a = annexes.find((x) => x[0] === letter);
     heading = 'Anexo ' + letter + '. ' + a[1] + ' | ' + R.status.title;
@@ -136,7 +138,7 @@ for (const page of pages) {
     text = text
       .replace(
         /<section id="home"[\s\S]*?(?=<section id="study")/,
-        '<section id="home" class="view"><div class="hero"><div><p class="eyebrow">Guía de estudio · Venezuela</p><h1>' +
+        '<section id="home" class="view"><div class="hero"><div><p class="eyebrow">Guía de estudio y análisis · Venezuela</p><h1>' +
           R.status.title +
           '</h1><p>' +
           desc +
@@ -182,8 +184,10 @@ for (const page of pages) {
             R.contrast(u.ref) +
             '<h3>Cómo implementarlo</h3><ol>' +
             u.steps.map((t) => '<li>' + esc(t) + '</li>').join('') +
-            '</ol><div class="callout"><h3>Caso ficticio · Taller Horizonte</h3><p>' +
-            esc(u.example) +
+            '</ol><div class="callout"><h3>Pregunta de análisis</h3><p>' +
+            esc(u.analysis) +
+            '</p><p>' +
+            esc(u.guide) +
             '</p></div><h3>Evidencias de implementación</h3><p>' +
             esc(u.evidence) +
             '</p><div class="actions"><a class="button secondary" href="/#study/' +
@@ -199,10 +203,17 @@ for (const page of pages) {
         );
       assert.equal(ix, list.length);
     }
+    if (path === '/anexos/') {
+      text = text.replace(
+        /(<li><a href="\/anexos\/[^"]+">Anexo ([A-E])\. [^<]*<\/a>)<p>.*?<\/p>/g,
+        (_, start, key) => start + '<p>' + esc(annexes.find((a) => a[0] === key)[3]) + '</p>',
+      );
+      for (const a of annexes) assert.ok(text.includes(esc(a[3])), file);
+    }
     if (letter) {
       const a = annexes.find((x) => x[0] === letter);
       text = text.replace(
-        /<section class="card"><h2>Finalidad y alcance<\/h2>[\s\S]*?(?=<section class="card"><h2>Ejercicio práctico)/,
+        /<section class="card"><h2>Finalidad y alcance<\/h2>[\s\S]*?(?=<section class="card"><h2>(?:Ejercicio práctico|Pregunta de análisis))/,
         '<section class="card"><h2>Finalidad y alcance</h2><p>' +
           esc(a[3]) +
           '</p><p>' +
@@ -216,7 +227,11 @@ for (const page of pages) {
           R.annexHelp(letter) +
           '</section>',
       );
-      assert.ok(text.includes('class="contrast"'), file);
+      text = text.replace(
+        /<h2>(?:Ejercicio práctico|Pregunta de análisis)<\/h2><p>.*?<\/p>/,
+        '<h2>Pregunta de análisis</h2><p>' + esc(a[5]) + '</p>',
+      );
+      assert.ok(text.includes(esc(a[5])) && text.includes('class="contrast"'), file);
     }
     if (path === '/observaciones/') {
       text = text.replace(
@@ -238,7 +253,7 @@ for (const page of pages) {
                 ' →</a></p>',
             )
             .join('') +
-          '<p class="muted">Estas observaciones son aportes didácticos de La Movida de SST+.</p></section><section class="card"><h2>Referencias de estudio</h2><p><a href="/anexos/c-iperc/">Anexo C · IPERC</a> · <a href="/capitulos/9-planificacion/">Capítulo 9 · Planificación</a> · <a href="/#study/taller">Actividad para el grupo</a></p></section>' +
+          '<p class="muted">Estas observaciones son aportes didácticos de La Movida de SST+.</p></section><section class="card"><h2>Referencias de estudio</h2><p><a href="/anexos/c-iperc/">Anexo C · IPERC</a> · <a href="/capitulos/9-planificacion/">Capítulo 9 · Planificación</a> · <a href="/#study">Estudiar por numeral</a></p></section>' +
           R.archive +
           '</article>',
       );
